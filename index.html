@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terrint Creations</title>
+<meta name="description" content="Terrint Creations makes free tools and sites. Projects include Panoptes, an open source OSINT tool, and Gaslight, a murder mystery party companion.">
+<meta name="theme-color" content="#f2efe8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://www.terrint.com/">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<meta property="og:title" content="Terrint Creations">
+<meta property="og:description" content="Free tools and sites, made with care. Panoptes, Gaslight and what comes next.">
+<meta property="og:url" content="https://www.terrint.com/">
+<style>
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 400 800; font-stretch: 62% 125%; font-display: swap; src: url(assets/fonts/archivo.woff2) format("woff2"); }
+@font-face { font-family: "Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/plex-mono-400.woff2) format("woff2"); }
+@font-face { font-family: "Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/plex-mono-500.woff2) format("woff2"); }
+
+:root {
+  --bg: #f2efe8;
+  --bg-2: #e8e4da;
+  --fg: #141311;
+  --fg-2: #55524b;
+  --fg-3: #8a867c;
+  --rule: #d3cec2;
+  --hot: #e2481f;
+  --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Plex Mono", ui-monospace, Consolas, monospace;
+  --gut: clamp(16px, 4vw, 48px);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12110f; --bg-2: #1b1a17; --fg: #efebe2; --fg-2: #b2ada2; --fg-3: #7a766d; --rule: #2d2b27; --hot: #ff6a3d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] { --bg: #12110f; --bg-2: #1b1a17; --fg: #efebe2; --fg-2: #b2ada2; --fg-3: #7a766d; --rule: #2d2b27; --hot: #ff6a3d; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 17px/1.55 var(--sans); font-stretch: 100%; overflow-x: hidden; }
+a { color: inherit; }
+::selection { background: var(--hot); color: #fff; }
+:focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--gut); }
+.mono { font-family: var(--mono); }
+
+header.bar { display: flex; justify-content: space-between; align-items: center; padding-top: 22px; padding-bottom: 22px; font: 500 13px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+header.bar nav { display: flex; gap: 24px; }
+header.bar a { text-decoration: none; color: var(--fg-2); }
+header.bar a:hover { color: var(--fg); }
+.mark { display: inline-flex; align-items: center; gap: 10px; color: var(--fg) !important; }
+.mark svg { width: 22px; height: 22px; }
+
+.masthead { padding-top: clamp(40px, 9vw, 120px); padding-bottom: clamp(32px, 6vw, 72px); border-bottom: 2px solid var(--fg); }
+.word {
+  margin: 0; font-weight: 800; font-stretch: 125%; text-transform: uppercase;
+  font-size: clamp(56px, 15.2vw, 210px); line-height: .82; letter-spacing: -.035em;
+}
+.word span { display: block; font-stretch: 62%; font-weight: 500; letter-spacing: -.01em; color: var(--fg-2); }
+.intro { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: clamp(28px, 4vw, 48px); align-items: end; }
+.intro p { margin: 0; font-size: clamp(19px, 1.9vw, 24px); line-height: 1.35; max-width: 26em; font-stretch: 92%; }
+.intro .meta { justify-self: end; text-align: right; font: 400 13px/1.8 var(--mono); color: var(--fg-3); }
+@media (max-width: 720px) { .intro { grid-template-columns: 1fr; } .intro .meta { justify-self: start; text-align: left; } }
+
+.label { display: flex; justify-content: space-between; padding: 18px 0; font: 500 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--fg-3); border-bottom: 1px solid var(--rule); }
+
+.projects { list-style: none; margin: 0; padding: 0; }
+.proj { border-bottom: 1px solid var(--rule); position: relative; }
+.proj > a { display: grid; grid-template-columns: 64px minmax(0, 1.1fr) minmax(0, 1fr) 160px; gap: 24px; align-items: center; padding: clamp(22px, 3vw, 36px) 0; text-decoration: none; }
+.proj .n { font: 500 13px var(--mono); color: var(--fg-3); }
+.proj h2 { margin: 0; font-weight: 700; font-stretch: 112%; font-size: clamp(36px, 5.6vw, 76px); line-height: .95; letter-spacing: -.025em; display: flex; align-items: center; gap: 18px; }
+.proj h2 img { width: clamp(36px, 4vw, 56px); height: auto; border-radius: 12px; flex: none; }
+.proj p { margin: 0; color: var(--fg-2); max-width: 30em; }
+.proj .go { justify-self: end; font: 500 13px var(--mono); text-transform: uppercase; letter-spacing: .08em; display: flex; align-items: center; gap: 10px; }
+.proj .go i { display: inline-block; width: 34px; height: 34px; border: 1px solid var(--fg); border-radius: 50%; position: relative; transition: background .2s, transform .25s; }
+.proj .go i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: translate(-65%, -50%) rotate(45deg); }
+.proj > a:hover .go i { background: var(--hot); border-color: var(--hot); color: #fff; transform: translateX(4px); }
+.proj > a:hover h2 { color: var(--hot); }
+.proj .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.proj .tags span { font: 400 12px var(--mono); border: 1px solid var(--rule); padding: 3px 8px; border-radius: 99px; color: var(--fg-2); }
+.proj .side { display: flex; gap: 18px; padding: 0 0 22px 88px; margin-top: -10px; font: 400 13px var(--mono); }
+.proj .side a { color: var(--fg-2); text-decoration: none; border-bottom: 1px solid var(--rule); }
+.proj .side a:hover { color: var(--fg); border-color: var(--fg); }
+.proj.soon > div { display: grid; grid-template-columns: 64px 1fr; gap: 24px; align-items: center; padding: clamp(22px, 3vw, 36px) 0; color: var(--fg-3); }
+.proj.soon h2 { color: var(--fg-3); font-stretch: 62%; font-weight: 500; }
+@media (max-width: 860px) {
+  .proj > a { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding-left: 40px; position: relative; }
+  .proj > a > .n { position: absolute; left: 0; top: calc(clamp(22px, 3vw, 36px) + 10px); }
+  .proj h2 { font-size: clamp(36px, 10vw, 64px); }
+  .proj .go { justify-self: start; }
+  .proj .side { padding-left: 40px; }
+  .proj.soon > div { grid-template-columns: 40px 1fr; gap: 16px; }
+}
+
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); padding-top: clamp(56px, 8vw, 104px); padding-bottom: clamp(56px, 8vw, 104px); }
+.about h3 { margin: 0; font-weight: 700; font-stretch: 112%; font-size: clamp(28px, 3.2vw, 44px); line-height: 1; letter-spacing: -.02em; }
+.about p { margin: 0 0 1em; color: var(--fg-2); max-width: 34em; }
+@media (max-width: 720px) { .about { grid-template-columns: 1fr; } }
+
+footer { border-top: 2px solid var(--fg); padding-top: 22px; padding-bottom: 40px; display: flex; flex-wrap: wrap; gap: 12px 32px; font: 400 13px var(--mono); color: var(--fg-3); }
+footer nav { margin-left: auto; display: flex; gap: 22px; }
+footer a { text-decoration: none; color: var(--fg-2); }
+footer a:hover { color: var(--fg); }
+.theme { background: none; border: 0; padding: 0; font: inherit; color: var(--fg-2); cursor: pointer; text-transform: inherit; letter-spacing: inherit; }
+.theme:hover { color: var(--fg); }
+</style>
+</head>
+<body>
+<header class="bar wrap">
+  <a class="mark" href="./" aria-label="Terrint Creations home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" fill="currentColor"/><rect x="9" y="9" width="14" height="4" fill="var(--bg)"/><rect x="14" y="9" width="4" height="15" fill="var(--bg)"/></svg>
+    Terrint
+  </a>
+  <nav>
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="https://github.com/Terrint-Creations">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap masthead">
+    <h1 class="word">Terrint<span>Creations</span></h1>
+    <div class="intro">
+      <p>We make tools and sites that are useful, honest about what they do, and free for anyone to use.</p>
+      <div class="meta">Independent studio<br>Open source where it counts<br>Free to use</div>
+    </div>
+  </section>
+
+  <section class="wrap" id="projects" aria-label="Projects">
+    <div class="label"><span>Projects</span><span>02 live / more coming</span></div>
+    <ul class="projects">
+      <li class="proj">
+        <a href="https://www.panoptes.terrint.com">
+          <span class="n">01</span>
+          <div class="meta-col">
+            <h2><img src="assets/panoptes.svg" alt="" width="56" height="56">Panoptes</h2>
+          </div>
+          <div>
+            <p>The many-eyed OSINT tool. One search runs every technique that can say something about a subject, then merges, verifies and follows what it finds. Windows and Linux.</p>
+            <div class="tags"><span>Open source</span><span>GPL-3.0</span><span>Desktop + CLI</span></div>
+          </div>
+          <span class="go">Visit <i aria-hidden="true"></i></span>
+        </a>
+        <div class="side"><a href="https://github.com/Terrint-Creations/Panoptes">Source</a><a href="https://www.panoptes.terrint.com/#download">Download</a><a href="https://www.panoptes.terrint.com/#join">Join the project</a></div>
+      </li>
+      <li class="proj">
+        <a href="https://gaslight.terrint.com">
+          <span class="n">02</span>
+          <div class="meta-col">
+            <h2><img src="https://gaslight.terrint.com/icon.svg" alt="" width="56" height="56">Gaslight</h2>
+          </div>
+          <div>
+            <p>A murder mystery companion for live parties. Send the invitations, give every guest a secret identity, reveal the evidence and vote on the killer, all from your phones.</p>
+            <div class="tags"><span>Free</span><span>Web app</span><span>Party game</span></div>
+          </div>
+          <span class="go">Visit <i aria-hidden="true"></i></span>
+        </a>
+        <div class="side"><a href="https://github.com/Terrint-Creations/gaslight">Source</a><a href="https://gaslight.terrint.com">Open Gaslight</a></div>
+      </li>
+      <li class="proj soon">
+        <div>
+          <span class="n">03</span>
+          <h2>In the workshop</h2>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="wrap about" id="about">
+    <h3>Small studio, long-lived projects.</h3>
+    <div>
+      <p>Terrint Creations builds things we wanted to exist and couldn't find. Each project gets its own home, its own community and room to grow on its own terms.</p>
+      <p>Where a project is open source, anyone can read the code, suggest changes or fork it. Taking part in a project's community doesn't make you part of Terrint, and you never need our permission to build on what we publish under an open license.</p>
+      <p>Follow along on <a href="https://github.com/Terrint-Creations">GitHub</a>.</p>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <span>&copy; <span id="y">2026</span> Terrint Creations</span>
+    <nav>
+      <a href="https://www.panoptes.terrint.com">Panoptes</a>
+      <a href="https://gaslight.terrint.com">Gaslight</a>
+      <a href="https://github.com/Terrint-Creations">GitHub</a>
+      <button class="theme" type="button" id="theme">Theme</button>
+    </nav>
+  </footer>
+</main>
+<script>
+(() => {
+  document.getElementById("y").textContent = new Date().getFullYear();
+  const root = document.documentElement, key = "terrint-theme";
+  try { const t = localStorage.getItem(key); if (t) root.dataset.theme = t; } catch (e) {}
+  document.getElementById("theme").addEventListener("click", () => {
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem(key, root.dataset.theme); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

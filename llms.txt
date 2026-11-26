@@ -1,0 +1,7 @@
+# Terrint Creations
+
+> Terrint Creations builds, backs and powers projects it cares about. Each project has its own site and community.
+
+- [Panoptes](https://www.panoptes.terrint.com/): free, open source OSINT tool for Windows and Linux. One search runs every relevant technique, then merges, verifies and follows what it finds. Source: https://github.com/Terrint-Creations/Panoptes
+- [Gaslight](https://gaslight.terrint.com/): free murder mystery companion for live parties. Invitations, secret identities, evidence reveals and voting from your phones. Available for Windows, Mac, Linux, Android and iOS. Source: https://github.com/Terrint-Creations/gaslight
+- [GitHub](https://github.com/Terrint-Creations): all public Terrint Creations repositories

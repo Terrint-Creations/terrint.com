@@ -81,7 +81,7 @@ header.bar a:hover { color: var(--fg); }
 
 .projects { list-style: none; margin: 0; padding: 0; }
 .proj { border-bottom: 1px solid var(--rule); position: relative; }
-.proj > a { display: grid; grid-template-columns: 64px minmax(0, 1.1fr) minmax(0, 1fr) 160px; gap: 24px; align-items: center; padding: clamp(22px, 3vw, 36px) 0; text-decoration: none; }
+.proj > a { display: grid; grid-template-columns: 64px max-content minmax(0, 1fr) auto; gap: 24px 40px; align-items: center; padding: clamp(22px, 3vw, 36px) 0; text-decoration: none; }
 .proj .n { font: 500 13px var(--mono); color: var(--fg-3); }
 .proj h2 { margin: 0; font-weight: 700; font-stretch: 112%; font-size: clamp(36px, 5.6vw, 76px); line-height: .95; letter-spacing: -.025em; display: flex; align-items: center; gap: 18px; }
 .proj h2 img { width: clamp(36px, 4vw, 56px); height: auto; border-radius: 12px; flex: none; }
@@ -98,7 +98,7 @@ header.bar a:hover { color: var(--fg); }
 .proj .side a:hover { color: var(--fg); border-color: var(--fg); }
 .proj.soon > div { display: grid; grid-template-columns: 64px 1fr; gap: 24px; align-items: center; padding: clamp(22px, 3vw, 36px) 0; color: var(--fg-3); }
 .proj.soon h2 { color: var(--fg-3); font-stretch: 62%; font-weight: 500; }
-@media (max-width: 860px) {
+@media (max-width: 1040px) {
   .proj > a { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding-left: 40px; position: relative; }
   .proj > a > .n { position: absolute; left: 0; top: calc(clamp(22px, 3vw, 36px) + 10px); }
   .proj h2 { font-size: clamp(36px, 10vw, 64px); }
@@ -185,7 +185,7 @@ footer a:hover { color: var(--fg); }
   <section class="wrap about" id="about">
     <h3>Small studio, long-lived projects.</h3>
     <div>
-      <p>Terrint Creations builds, backs and powers the projects we care about: tools we want in our own hands, ideas we think deserve to run, and things that are simply worth making well. Each project gets its own home, its own community and room to grow on its own terms.</p>
+      <p>Terrint Creations builds, backs and powers projects we care about. Each one gets its own home, its own community and room to grow on its own terms.</p>
       <p>Where a project is open source, anyone can read the code, suggest changes or fork it. Taking part in a project's community doesn't make you part of Terrint, and you never need our permission to build on what we publish under an open license.</p>
       <p>Follow along on <a href="https://github.com/Terrint-Creations">GitHub</a>.</p>
     </div>
@@ -204,9 +204,15 @@ footer a:hover { color: var(--fg); }
 <script>
 (() => {
   document.getElementById("y").textContent = new Date().getFullYear();
-  // Send download buttons to the right build for this computer: Linux gets /linux, everything else /windows.
-  const ua = navigator.userAgent, plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
-  const os = /linux/i.test(plat + " " + ua) && !/android/i.test(ua) ? "linux" : "windows";
+  // Send download buttons to the page for this device: windows, mac, linux, android or ios.
+  const ua = navigator.userAgent || "";
+  const plat = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "") + " " + ua;
+  const touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;   // iPadOS reports itself as a Mac
+  const os = /android/i.test(plat) ? "android"
+    : /iphone|ipad|ipod/i.test(plat) || touchMac ? "ios"
+    : /mac/i.test(plat) ? "mac"
+    : /linux|x11|cros/i.test(plat) ? "linux"
+    : "windows";
   document.querySelectorAll("[data-os-download]").forEach(a => { a.href = a.dataset.osDownload + os; });
   const root = document.documentElement, key = "terrint-theme";
   try { const t = localStorage.getItem(key); if (t) root.dataset.theme = t; } catch (e) {}
